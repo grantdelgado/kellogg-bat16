@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bat 16 — Kellogg Squadd | Official League Constitution</title>
+  <style>
+    :root {
+      --purple: #4E2A84;
+      --purple-dark: #381C63;
+      --purple-light: #F3EEF9;
+      --purple-border: #D9C9F0;
+      --ink: #0F172A;
+      --ink-secondary: #334155;
+      --ink-muted: #64748B;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --green-bg: #ECFDF5;
+      --green-ink: #065F46;
+      --green-border: #A7F3D0;
+      --red-bg: #FEF2F2;
+      --red-ink: #991B1B;
+      --red-border: #FECACA;
+      --amber-bg: #FFFBEB;
+      --amber-ink: #92400E;
+      --amber-border: #FDE68A;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple) 60%, #683CA8 100%);
+      color: #FFFFFF;
+      padding: 44px 24px 40px;
+      border-bottom: 4px solid #2A134D;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      backdrop-filter: blur(6px);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(255, 255, 255, 0.75);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-top: 2px;
+    }
+
+    .stat-detail {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 2px;
+    }
+
+    /* Mobile Jump Nav */
+    .mobile-nav {
+      display: none;
+      overflow-x: auto;
+      white-space: nowrap;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .mobile-nav a {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      margin-right: 6px;
+    }
+
+    .mobile-nav a:hover {
+      background: var(--purple-light);
+      color: var(--purple);
+      border-color: var(--purple-border);
+    }
+
+    /* Main Layout */
+    .layout {
+      max-width: 1120px;
+      margin: 28px auto 64px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Sticky Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      padding-left: 8px;
+    }
+
+    .sidebar nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      transition: background 0.12s, color 0.12s;
+    }
+
+    .sidebar a:hover, .sidebar a.active {
+      background: var(--purple-light);
+      color: var(--purple);
+      font-weight: 600;
+    }
+
+    .sidebar-meta {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding-left: 8px;
+      line-height: 1.5;
+    }
+
+    /* Content Sections */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 24px;
+    }
+
+    .section-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--purple);
+      margin-bottom: 4px;
+    }
+
+    .card h2 {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 20px 0 8px;
+    }
+
+    .lead {
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+      font-size: 14.5px;
+    }
+
+    p { margin-bottom: 12px; color: var(--ink-secondary); }
+    p:last-child { margin-bottom: 0; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin: 14px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--purple-light);
+      color: var(--purple-dark);
+      font-weight: 700;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--purple-border);
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-secondary);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: #FAFBFD; }
+
+    td strong { color: var(--ink); }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    th.num { text-align: right; }
+
+    .total-row td {
+      background: #F1F5F9 !important;
+      font-weight: 700;
+      color: var(--ink);
+      border-top: 2px solid var(--border-strong);
+    }
+
+    /* Pill Badges */
+    .pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      vertical-align: middle;
+    }
+
+    .pill-purple { background: var(--purple-light); color: var(--purple); border: 1px solid var(--purple-border); }
+    .pill-green { background: var(--green-bg); color: var(--green-ink); border: 1px solid var(--green-border); }
+    .pill-red { background: var(--red-bg); color: var(--red-ink); border: 1px solid var(--red-border); }
+    .pill-amber { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid var(--amber-border); }
+
+    /* Callouts & Worked Examples */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .callout-purple {
+      background: var(--purple-light);
+      border-color: var(--purple-border);
+      border-left: 4px solid var(--purple);
+    }
+
+    .callout-amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      border-left: 4px solid #D97706;
+    }
+
+    .callout-title {
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .examples-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .example-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      background: #FCFDFE;
+    }
+
+    .example-box.full { grid-column: 1 / -1; }
+
+    .example-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .example-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .example-body {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Interactive Keeper Calculator */
+    .calc-panel {
+      background: linear-gradient(180deg, #FAF8FE 0%, #F5F2FB 100%);
+      border: 1px solid var(--purple-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 18px;
+    }
+
+    .calc-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--purple-dark);
+      margin-bottom: 4px;
+    }
+
+    .calc-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      margin-bottom: 5px;
+    }
+
+    .calc-field select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #FFFFFF;
+      font-size: 13.5px;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .calc-result {
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      border: 1px solid var(--green-border);
+      background: var(--green-bg);
+      color: var(--green-ink);
+    }
+
+    .calc-result.ineligible {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+      color: var(--red-ink);
+    }
+
+    .calc-result-headline {
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .calc-result-detail {
+      font-size: 13.5px;
+      opacity: 0.95;
+    }
+
+    /* Rule Lists */
+    .rule-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .rule-list li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+    }
+
+    .rule-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--purple);
+    }
+
+    .rule-list strong { color: var(--ink); }
+
+    /* Two-column checklists */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .mini-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      background: var(--bg);
+    }
+
+    .mini-card h4 {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1120px;
+      margin: 0 auto 48px;
+      padding: 0 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .layout { grid-template-columns: 1fr; margin-top: 16px; padding: 0 14px; }
+      .sidebar { display: none; }
+      .mobile-nav { display: block; }
+      .card { padding: 20px 18px; }
+      .examples-grid, .calc-grid, .split-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Print */
+    @media print {
+      body { background: #FFFFFF; font-size: 12px; }
+      .hero { background: var(--purple) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 24px; }
+      .sidebar, .mobile-nav, .calc-panel { display: none !important; }
+      .layout { display: block; max-width: 100%; margin: 12px 0; padding: 0; }
+      .card { box-shadow: none; border: 1px solid #CBD5E1; break-inside: avoid; margin-bottom: 14px; padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Official League Constitution &bull; Est. 2023 &bull; Sleeper</div>
+      <h1>Bat 16 &mdash; Kellogg Squadd</h1>
+      <p class="hero-sub">
+        The complete operating manual for our 16-team, Head-to-Head, Half-PPR, single-keeper fantasy football league.
+        Governs dues, payouts, rosters, keepers, scoring, waivers, trades, playoffs, and the Waffle House Challenge.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-label">Format</div>
+          <div class="stat-value">16 Teams &bull; Half-PPR</div>
+          <div class="stat-detail">1 Keeper &bull; No dedicated TE slot</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Prize Pool</div>
+          <div class="stat-value">$1,600 Total Pot</div>
+          <div class="stat-detail">$100 buy-in &bull; $1,200 PO / $400 Reg</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Keeper Cost</div>
+          <div class="stat-value">Prior Rd &minus; 1 / Rd 7</div>
+          <div class="stat-detail">No year cap &bull; Lock 48 hrs pre-draft</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">16th Place</div>
+          <div class="stat-value">Waffle House</div>
+          <div class="stat-detail">Loser of 8-team consolation bracket</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE JUMP NAV -->
+  <div class="mobile-nav" aria-label="Section navigation">
+    <a href="#quick-ref">Quick Ref</a>
+    <a href="#membership">1. Membership</a>
+    <a href="#payouts">2. Payouts</a>
+    <a href="#rosters">3. Rosters &amp; IR</a>
+    <a href="#keepers">4. Draft &amp; Keepers</a>
+    <a href="#scoring">5. Scoring</a>
+    <a href="#waivers-trades">6. Waivers &amp; Trades</a>
+    <a href="#playoffs">7. Playoffs &amp; Waffle House</a>
+    <a href="#governance">8. Governance</a>
+  </div>
+
+  <!-- MAIN -->
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-title">Constitution Sections</div>
+      <nav id="toc-nav">
+        <a href="#quick-ref">Quick Reference</a>
+        <a href="#membership">1. Membership</a>
+        <a href="#payouts">2. Buy-In &amp; Payouts</a>
+        <a href="#rosters">3. Rosters &amp; Lineups</a>
+        <a href="#keepers">4. Draft &amp; Keepers</a>
+        <a href="#scoring">5. Scoring System</a>
+        <a href="#waivers-trades">6. Waivers &amp; Trades</a>
+        <a href="#playoffs">7. Playoffs &amp; Last Place</a>
+        <a href="#governance">8. Governance &amp; Voting</a>
+      </nav>
+      <div class="sidebar-meta">
+        <strong>Commissioner:</strong> Grant Delgado<br />
+        <strong>Platform:</strong> Sleeper<br />
+        <strong>League ID:</strong> <span class="mono">1312158466277646336</span><br />
+        <strong>Last Updated:</strong> Dec 2026
+      </div>
+    </aside>
+
+    <main class="content">
+
+      <!-- QUICK REFERENCE -->
+      <section class="card" id="quick-ref">
+        <div class="section-kicker">At a Glance</div>
+        <h2>Quick Reference</h2>
+        <p class="lead">Everything you need to check mid-season or on draft night in 15 seconds.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 28%;">Rule Area</th>
+                <th>Official League Standard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Format &amp; Platform</strong></td>
+                <td>16-team, Head-to-Head, Half-PPR (0.5 pts/rec), single-keeper league on Sleeper (est. 2023).</td>
+              </tr>
+              <tr>
+                <td><strong>Annual Dues &amp; Pot</strong></td>
+                <td><strong>$100</strong> buy-in ($1,600 total pot): 75% Playoffs ($1,200) + 25% Regular Season ($400).</td>
+              </tr>
+              <tr>
+                <td><strong>Starting Lineup</strong></td>
+                <td>1 QB, 1 RB, 2 WR, 2 FLEX (RB/WR/TE), 1 K, 1 DEF &bull; 5 Bench (bench lock on) &bull; 1 IR &bull; 1 Auto-Sub/week.</td>
+              </tr>
+              <tr>
+                <td><strong>Draft &amp; Keepers</strong></td>
+                <td>13-round snake draft (30s timer, randomized order, no 3RR). Optional 1 keeper: <strong>Prior Rd &minus; 1</strong> (drafted) or <strong>Rd 7</strong> (undrafted). No multi-year cap.</td>
+              </tr>
+              <tr>
+                <td><strong>Pre-Draft Timeline</strong></td>
+                <td>Draft order revealed <strong>at least 1 week</strong> before draft; keepers declared <strong>at least 48 hours</strong> before draft.</td>
+              </tr>
+              <tr>
+                <td><strong>Waivers &amp; Trades</strong></td>
+                <td><strong>$100 FAAB</strong> ($0 min bid, Wed clears, 1-day drop waiver). <strong>Week 12</strong> trade deadline; instant processing; future pick trading enabled (no buy-in prepayment).</td>
+              </tr>
+              <tr>
+                <td><strong>Playoffs &amp; Punishment</strong></td>
+                <td>Regular season Weeks 1&ndash;14; top 8 make fixed playoffs (Weeks 15&ndash;17). Bottom 8 play consolation bracket; <strong>16th place</strong> completes the <strong>Waffle House Challenge</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 1. MEMBERSHIP -->
+      <section class="card" id="membership">
+        <div class="section-kicker">Article 1</div>
+        <h2>League Overview &amp; Membership</h2>
+        <p class="lead">
+          Bat 16 &mdash; Kellogg Squadd is a continuous 16-team keeper league founded in 2023. Grant Delgado serves as Commissioner and maintains league settings, dues collection, and payout distribution.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 22%;">Manager</th>
+                <th style="width: 28%;">Sleeper Handle</th>
+                <th style="width: 22%;">Manager</th>
+                <th style="width: 28%;">Sleeper Handle</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Grant</strong> <span class="pill pill-purple">Commish</span></td>
+                <td class="mono">grantdelgado</td>
+                <td><strong>Nelson</strong></td>
+                <td class="mono">ericnelsn</td>
+              </tr>
+              <tr>
+                <td><strong>Adrian</strong></td>
+                <td class="mono">adrianshmadrian</td>
+                <td><strong>Nick</strong></td>
+                <td class="mono">nickmolcsan</td>
+              </tr>
+              <tr>
+                <td><strong>Connor</strong></td>
+                <td class="mono">SloanKettering420</td>
+                <td><strong>Noel</strong></td>
+                <td class="mono">nant</td>
+              </tr>
+              <tr>
+                <td><strong>Greg</strong></td>
+                <td class="mono">gschultz07</td>
+                <td><strong>Perry</strong></td>
+                <td class="mono">perryfitz</td>
+              </tr>
+              <tr>
+                <td><strong>Jonny</strong></td>
+                <td class="mono">jonnyjingles</td>
+                <td><strong>Pete</strong></td>
+                <td class="mono">pistolpietro</td>
+              </tr>
+              <tr>
+                <td><strong>Levey</strong></td>
+                <td class="mono">LeveySaus</td>
+                <td><strong>Rich</strong></td>
+                <td class="mono">rsvv25</td>
+              </tr>
+              <tr>
+                <td><strong>Meagher</strong></td>
+                <td class="mono">MysticMeeg</td>
+                <td><strong>Tom</strong></td>
+                <td class="mono">tomgazzard</td>
+              </tr>
+              <tr>
+                <td><strong>Neil</strong></td>
+                <td class="mono">neildudani1</td>
+                <td><strong>Trent</strong></td>
+                <td class="mono">tred626</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. BUY-IN & PAYOUTS -->
+      <section class="card" id="payouts">
+        <div class="section-kicker">Article 2</div>
+        <h2>Buy-In &amp; Payout Structure</h2>
+        <p class="lead">
+          Annual league dues are <strong>$100 per manager</strong>, creating a <strong>$1,600 total prize pool</strong> split 75% to the Playoffs Pot and 25% to the Regular Season Pot. Both pools pay out the top three finishers using identical 62.5% / 25.0% / 12.5% shares.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Prize Pool</th>
+                <th class="num">Share of Pot</th>
+                <th class="num">1st Place (62.5%)</th>
+                <th class="num">2nd Place (25.0%)</th>
+                <th class="num">3rd Place (12.5%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Playoffs Pot</strong></td>
+                <td class="num">75% ($1,200)</td>
+                <td class="num"><strong>$750</strong></td>
+                <td class="num">$300</td>
+                <td class="num">$150</td>
+              </tr>
+              <tr>
+                <td><strong>Regular Season Pot</strong></td>
+                <td class="num">25% ($400)</td>
+                <td class="num"><strong>$250</strong></td>
+                <td class="num">$100</td>
+                <td class="num">$50</td>
+              </tr>
+              <tr class="total-row">
+                <td>Total Prize Pool</td>
+                <td class="num">100% ($1,600)</td>
+                <td class="num">$1,000 max</td>
+                <td class="num">$400 max</td>
+                <td class="num">$200 max</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="rule-list">
+          <li><strong>Dues Deadline:</strong> The $100 buy-in is due to the Commissioner prior to Week 1 kickoff.</li>
+          <li><strong>Regular Season Determination:</strong> Regular season payouts are awarded based on final Week 14 standings (win-loss record, with total <strong>Points For</strong> as the tiebreaker).</li>
+          <li><strong>Payout Settlement:</strong> All winnings are paid out after Week 17 concludes and official NFL stat corrections are finalized in Sleeper.</li>
+        </ul>
+        <div class="examples-grid">
+          <div class="example-box">
+            <div class="example-header">
+              <span class="example-title">Example: Maximum Single-Season Payout</span>
+              <span class="pill pill-green">$1,000</span>
+            </div>
+            <div class="example-body">
+              If the #1 regular season seed (1st in Week 14 standings = $250) also wins the Championship Game in Week 17 ($750), that manager collects both prizes for <strong>$1,000 total</strong> ($900 net profit).
+            </div>
+          </div>
+          <div class="example-box">
+            <div class="example-header">
+              <span class="example-title">Example: 3-Way Tie for 2nd in Regular Season</span>
+              <span class="pill pill-purple">Tiebreaker</span>
+            </div>
+            <div class="example-body">
+              If three managers finish Week 14 at 9&ndash;5, Sleeper ranks them strictly by <strong>total Points For</strong>. The highest PF of the group takes 2nd ($100), the next highest takes 3rd ($50), and the third takes 4th ($0).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ROSTERS & LINEUPS -->
+      <section class="card" id="rosters">
+        <div class="section-kicker">Article 3</div>
+        <h2>Roster Construction &amp; Lineup Rules</h2>
+        <p class="lead">
+          Each roster holds <strong>13 active spots</strong> (8 starters + 5 bench) plus <strong>1 Injured Reserve (IR)</strong> slot. There is <strong>no dedicated Tight End (TE) slot</strong> &mdash; managers may start zero, one, or two tight ends using the two FLEX spots.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 28%;">Position Slot</th>
+                <th class="num" style="width: 10%;">Qty</th>
+                <th>Eligibility &amp; Rules</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Quarterback (QB)</strong></td><td class="num">1</td><td>NFL QB</td></tr>
+              <tr><td><strong>Running Back (RB)</strong></td><td class="num">1</td><td>NFL RB</td></tr>
+              <tr><td><strong>Wide Receiver (WR)</strong></td><td class="num">2</td><td>NFL WR</td></tr>
+              <tr><td><strong>Flex (FLEX)</strong></td><td class="num">2</td><td>NFL RB, WR, or TE</td></tr>
+              <tr><td><strong>Kicker (K)</strong></td><td class="num">1</td><td>NFL K</td></tr>
+              <tr><td><strong>Team Defense / ST (DEF)</strong></td><td class="num">1</td><td>NFL Team Defense &amp; Special Teams</td></tr>
+              <tr><td><strong>Bench (BN)</strong></td><td class="num">5</td><td>Any position; bench players lock at kickoff of their NFL game</td></tr>
+              <tr><td><strong>Injured Reserve (IR)</strong></td><td class="num">1</td><td>IR, PUP, N/A, and Suspended (SUS) designations only</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="split-grid">
+          <div class="mini-card">
+            <h4>IR Eligibility Checklist</h4>
+            <p style="font-size: 13.5px; margin-bottom: 8px;">
+              <span class="pill pill-green">Eligible</span> IR, PUP, N/A, Suspended (SUS)<br />
+              <span class="pill pill-red" style="margin-top: 6px;">Ineligible</span> Out, Doubtful, Questionable, DNR, COVID
+            </p>
+            <p style="font-size: 13px; color: var(--ink-muted);">
+              A player ruled "Out" for a single week cannot be moved to IR; they must stay on your active 5-man bench.
+            </p>
+          </div>
+          <div class="mini-card">
+            <h4>Bench Lock &amp; Auto-Subs</h4>
+            <p style="font-size: 13.5px; margin-bottom: 6px;">
+              <strong>Bench Lock (On):</strong> Once a bench player's NFL game kicks off, they cannot be dropped until the week ends (no mid-Sunday churn).
+            </p>
+            <p style="font-size: 13.5px;">
+              <strong>Auto-Subs (1/week):</strong> You may designate one bench player as an auto-sub across any start time. If your starter is ruled inactive, Sleeper swaps them in automatically.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. DRAFT & KEEPERS -->
+      <section class="card" id="keepers">
+        <div class="section-kicker">Article 4</div>
+        <h2>Draft &amp; Keeper Rules</h2>
+        <p class="lead">
+          The league conducts an annual <strong>13-round snake draft</strong> with a 30-second pick timer, randomized draft order, CPU autopick enabled, position limits enforced, and no third-round reversal. Each manager may optionally keep <strong>up to one player</strong> from their prior season's ending roster.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 30%;">Keeper Provision</th>
+                <th>Official Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Keeper Limit</strong></td>
+                <td>Optional; up to <strong>1 player</strong> per team from the prior season's ending roster. Managers may choose to keep 0 players and keep all 13 draft picks.</td>
+              </tr>
+              <tr>
+                <td><strong>Drafted Player Cost</strong></td>
+                <td><strong>Prior Season Draft Round &minus; 1.</strong> Because there is no Round 0, <strong>1st-round picks are ineligible</strong> to be kept the following season.</td>
+              </tr>
+              <tr>
+                <td><strong>Undrafted / Waiver Cost</strong></td>
+                <td>Players who went <strong>completely undrafted</strong> in the prior season's draft and were added via waivers or free agency cost a <strong>7th-round pick</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Dropped or Traded Players</strong></td>
+                <td><strong>Draft round travels with the player.</strong> If a drafted player is dropped and claimed on waivers/FA, or traded, they retain their original draft-round cost &mdash; they do <em>not</em> convert to a 7th-round undrafted keeper.</td>
+              </tr>
+              <tr>
+                <td><strong>Multi-Year Keepers</strong></td>
+                <td><strong>No year limit.</strong> A player may be kept in consecutive seasons indefinitely, escalating one round earlier each year until they are kept in Round 1 (after which they return to the draft pool).</td>
+              </tr>
+              <tr>
+                <td><strong>Draft Order Reveal</strong></td>
+                <td>The randomized draft order is revealed <strong>at least 1 week</strong> before the draft.</td>
+              </tr>
+              <tr>
+                <td><strong>Keeper Lock Deadline</strong></td>
+                <td>Managers must declare their keeper <strong>at least 48 hours</strong> before the draft.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- INTERACTIVE KEEPER CALCULATOR -->
+        <div class="calc-panel" aria-label="Interactive Keeper Cost Calculator">
+          <div class="calc-title">Interactive Keeper Cost &amp; Eligibility Checker</div>
+          <div class="calc-desc">Test any player scenario below to verify next season's exact keeper round under Bat 16 rules.</div>
+          <div class="calc-grid">
+            <div class="calc-field">
+              <label for="calc-drafted">Drafted in prior season?</label>
+              <select id="calc-drafted">
+                <option value="yes" selected>Yes &mdash; Drafted (or Kept)</option>
+                <option value="no">No &mdash; Undrafted (Waiver / FA)</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="calc-round">Prior season draft/keeper round</label>
+              <select id="calc-round">
+                <option value="1">Round 1</option>
+                <option value="2">Round 2</option>
+                <option value="3">Round 3</option>
+                <option value="4">Round 4</option>
+                <option value="5">Round 5</option>
+                <option value="6">Round 6</option>
+                <option value="7">Round 7</option>
+                <option value="8" selected>Round 8</option>
+                <option value="9">Round 9</option>
+                <option value="10">Round 10</option>
+                <option value="11">Round 11</option>
+                <option value="12">Round 12</option>
+                <option value="13">Round 13</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="calc-tx">Dropped &amp; re-added or traded?</label>
+              <select id="calc-tx">
+                <option value="none" selected>No &mdash; Held all season</option>
+                <option value="waiver">Yes &mdash; Dropped &amp; claimed on waivers/FA</option>
+                <option value="trade">Yes &mdash; Acquired via trade</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-result" id="calc-output">
+            <div class="calc-result-headline" id="calc-headline">Eligible &mdash; Keep for a 7th-Round Pick</div>
+            <div class="calc-result-detail" id="calc-detail">Drafted in Round 8 last season &rarr; Round 7 this season (Prior Rd &minus; 1). Can be kept for up to 7 total consecutive seasons before reaching Round 1.</div>
+          </div>
+        </div>
+
+        <h3>Worked Keeper Examples &amp; Edge Cases</h3>
+        <div class="examples-grid">
+          <div class="example-box">
+            <div class="example-header">
+              <span class="example-title">1. Standard Drafted Keeper</span>
+              <span class="pill pill-green">Rd 9 &rarr; Rd 8</span>
+            </div>
+            <div class="example-body">
+              Pete drafts Drake Maye in <strong>Round 9</strong>. The next season, Pete keeps him for his <strong>Round 8</strong> pick (9 &minus; 1 = 8).
+            </div>
+          </div>
+          <div class="example-box">
+            <div class="example-header">
+              <span class="example-title">2. Undrafted Waiver Pickup</span>
+              <span class="pill pill-green">FA &rarr; Rd 7</span>
+            </div>
+            <div class="example-body">
+              Perry picks up Parker Washington off waivers after he went <strong>undrafted</strong> in all 13 rounds. Perry may keep him for a <strong>Round 7</strong> pick.
+            </div>
+          </div>
+          <div class="example-box">
+            <div class="example-header">
+              <span class="example-title">3. Multi-Year Escalation</span>
+              <span class="pill pill-purple">No Year Cap</span>
+            </div>
+            <div class="example-body">
+              A player drafted in <strong>Round 4</strong> in Year 1 can be kept in <strong>Round 3</strong> (Year 2), <strong>Round 2</strong> (Year 3), and <strong>Round 1</strong> (Year 4). After being kept in Round 1, they cannot be kept in Year 5 and re-enter the draft.
+            </div>
+          </div>
+          <div class="example-box">
+            <div class="example-header">
+              <span class="example-title">4. Traded Player</span>
+              <span class="pill pill-green">Cost Travels</span>
+            </div>
+            <div class="example-body">
+              Team A drafts a player in <strong>Round 10</strong> and trades them to Team B in Week 8. Team B retains the right to keep that player for a <strong>Round 9</strong> pick.
+            </div>
+          </div>
+          <div class="example-box full" style="border-color: var(--red-border); background: #FFFDFD;">
+            <div class="example-header">
+              <span class="example-title">5. Drafted Player Dropped &amp; Picked Up on Waivers / FA (Anti-Stash Rule)</span>
+              <span class="pill pill-red">Original Round Applies</span>
+            </div>
+            <div class="example-body">
+              Suppose a player is drafted in <strong>Round 1</strong>, gets injured and dropped in Week 4, and another manager adds them as a free agent in Week 17. Because that player was drafted in Round 1, they <strong>retain their Round 1 status</strong> (they do <em>not</em> become a 7th-round undrafted keeper) and are <strong>ineligible to be kept</strong> the following season. Similarly, a player drafted in Round 5 who is dropped and claimed on waivers still costs a <strong>Round 4</strong> pick to keep.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SCORING -->
+      <section class="card" id="scoring">
+        <div class="section-kicker">Article 5</div>
+        <h2>Scoring System</h2>
+        <p class="lead">
+          Fractional, Half-PPR scoring (0.5 points per reception) applies across all matchups. Official NFL stat corrections processed by Sleeper are final.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 22%;">Category</th>
+                <th>Scoring Action</th>
+                <th style="width: 30%;">Points</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Passing</strong></td>
+                <td>Passing yards</td>
+                <td><strong>0.04 / yd</strong> (1 pt per 25 yds)</td>
+              </tr>
+              <tr>
+                <td><strong>Passing</strong></td>
+                <td>Passing TD / 2-Pt Conversion / Interception</td>
+                <td><strong>+4.0</strong> / <strong>+2.0</strong> / <strong>&minus;2.0</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Rushing</strong></td>
+                <td>Rushing yards</td>
+                <td><strong>0.1 / yd</strong> (1 pt per 10 yds)</td>
+              </tr>
+              <tr>
+                <td><strong>Rushing</strong></td>
+                <td>Rushing TD / 2-Pt Conversion</td>
+                <td><strong>+6.0</strong> / <strong>+2.0</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Receiving</strong></td>
+                <td>Reception (Half-PPR) / Receiving yards</td>
+                <td><strong>+0.5</strong> / <strong>0.1 / yd</strong> (1 pt per 10 yds)</td>
+              </tr>
+              <tr>
+                <td><strong>Receiving</strong></td>
+                <td>Receiving TD / 2-Pt Conversion</td>
+                <td><strong>+6.0</strong> / <strong>+2.0</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Miscellaneous</strong></td>
+                <td>Fumble lost (fumble retained = 0) / Fumble recovery TD</td>
+                <td><strong>&minus;2.0</strong> / <strong>+6.0</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Kicking</strong></td>
+                <td>Field Goal Made: 0&ndash;39 yds / 40&ndash;49 yds / 50+ yds</td>
+                <td><strong>+3.0</strong> / <strong>+4.0</strong> / <strong>+5.0</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Kicking</strong></td>
+                <td>Field Goal Missed / PAT Made / PAT Missed</td>
+                <td><strong>&minus;1.0</strong> / <strong>+1.0</strong> / <strong>&minus;1.0</strong></td>
+              </tr>
+              <tr>
+                <td><strong>DEF Points Allowed</strong></td>
+                <td>0 pts / 1&ndash;6 pts / 7&ndash;13 pts / 14&ndash;20 pts</td>
+                <td><strong>+10.0</strong> / <strong>+7.0</strong> / <strong>+4.0</strong> / <strong>+1.0</strong></td>
+              </tr>
+              <tr>
+                <td><strong>DEF Points Allowed</strong></td>
+                <td>21&ndash;27 pts / 28&ndash;34 pts / 35+ pts</td>
+                <td><strong>0.0</strong> / <strong>&minus;1.0</strong> / <strong>&minus;4.0</strong></td>
+              </tr>
+              <tr>
+                <td><strong>DEF / ST Plays</strong></td>
+                <td>Defensive or Special Teams Touchdown</td>
+                <td><strong>+6.0</strong></td>
+              </tr>
+              <tr>
+                <td><strong>DEF / ST Plays</strong></td>
+                <td>Interception, Fumble Recovery, Safety, or Blocked Kick</td>
+                <td><strong>+2.0</strong></td>
+              </tr>
+              <tr>
+                <td><strong>DEF / ST Plays</strong></td>
+                <td>Sack, Forced Fumble (DEF or ST), or ST Fumble Recovery</td>
+                <td><strong>+1.0</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. WAIVERS & TRADES -->
+      <section class="card" id="waivers-trades">
+        <div class="section-kicker">Article 6</div>
+        <h2>Waivers, Free Agency &amp; Trades</h2>
+        <p class="lead">
+          In-season roster movement uses blind-bid FAAB waivers and instant-processing trades through Week 12.
+        </p>
+
+        <h3>Waivers &amp; Free Agency (FAAB)</h3>
+        <ul class="rule-list">
+          <li><strong>Season Budget:</strong> Each team receives <strong>$100 in FAAB</strong> for the entire season, with <strong>$0 minimum bids</strong> allowed. Unused FAAB does not roll over to the next season.</li>
+          <li><strong>Waiver Schedule:</strong> Standard weekly waivers run on <strong>Wednesday morning</strong> (not daily waivers). Players who clear waivers enter open Free Agency on a first-come, first-served basis until their game kicks off.</li>
+          <li><strong>Dropped Players:</strong> Any dropped player sits on waivers for <strong>1 full day</strong> before clearing.</li>
+          <li><strong>Offseason Adds:</strong> Disabled once the season ends until the next draft.</li>
+        </ul>
+
+        <h3>Trades &amp; Future Draft Picks</h3>
+        <ul class="rule-list">
+          <li><strong>Trade Deadline:</strong> All trades must be completed by the conclusion of <strong>Week 12</strong>.</li>
+          <li><strong>Instant Processing:</strong> Trades process immediately with <strong>zero review days</strong>. The Commissioner will reverse a trade <em>only</em> in cases of clear collusion, roster dumping, or manifest competitive manipulation &mdash; never for lopsided valuations.</li>
+          <li><strong>Future Draft Pick Trading:</strong> Enabled in Sleeper for up to <strong>3 future draft rounds</strong>. Trading future draft picks does <strong>not</strong> require pre-paying the following season's $100 buy-in.</li>
+        </ul>
+
+        <div class="callout callout-purple">
+          <div class="callout-title">Example: FAAB Tiebreaker &amp; $0 Claims</div>
+          If two managers both bid $14 (or both bid $0) for the same player on Wednesday waivers, Sleeper awards the player to the manager with the higher rolling waiver priority, who then moves to the back of the tiebreaker order.
+        </div>
+      </section>
+
+      <!-- 7. PLAYOFFS & LAST PLACE -->
+      <section class="card" id="playoffs">
+        <div class="section-kicker">Article 7</div>
+        <h2>Regular Season, Playoffs &amp; Last-Place Punishment</h2>
+        <p class="lead">
+          Every team plays a 14-week regular season followed by a 3-week bracket &mdash; either competing for the championship pot or fighting to avoid 16th place.
+        </p>
+
+        <ul class="rule-list">
+          <li><strong>Regular Season (Weeks 1&ndash;14):</strong> 14 head-to-head matchups (no league median game). Standings are ordered by win-loss record, with total <strong>Points For</strong> as the primary tiebreaker.</li>
+          <li><strong>Championship Playoffs (Weeks 15&ndash;17):</strong> The top <strong>8 teams</strong> advance to a fixed, single-elimination bracket (Quarterfinals Week 15, Semifinals Week 16, Championship &amp; 3rd-Place Game Week 17). Brackets do not reseed between rounds.</li>
+          <li><strong>Consolation Bracket (Weeks 15&ndash;17):</strong> Teams seeded <strong>9th through 16th</strong> compete in a three-round consolation bracket to determine final 9th&ndash;16th placement.</li>
+        </ul>
+
+        <div class="callout callout-amber">
+          <div class="callout-title">16th-Place Punishment: The Waffle House Challenge</div>
+          The manager who finishes in <strong>16th place</strong> (loser of the Week 17 15th/16th-place consolation game) must complete the <strong>Waffle House Challenge</strong> before the next season's draft.
+        </div>
+      </section>
+
+      <!-- 8. GOVERNANCE -->
+      <section class="card" id="governance">
+        <div class="section-kicker">Article 8</div>
+        <h2>League Governance &amp; Amendments</h2>
+        <ul class="rule-list">
+          <li><strong>Active Management:</strong> Every manager is expected to set a complete, competitive lineup every week from Week 1 through Week 17 &mdash; including teams eliminated from playoff contention.</li>
+          <li><strong>Offseason Rule Amendments:</strong> Any manager may propose a rule change (scoring, roster slots, keeper rules, payouts, or waiver settings) during the offseason. Proposals pass with a <strong>simple majority (9 of 16 votes)</strong>.</li>
+          <li><strong>In-Season Rule Changes:</strong> Mid-season rule changes require <strong>unanimous consent (16 of 16 votes)</strong>.</li>
+          <li><strong>Commissioner Discretion:</strong> The Commissioner resolves unforeseen Sleeper platform issues, scoring disputes, or edge cases not explicitly covered above in the best interest of competitive integrity.</li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <footer>
+    Bat 16 &mdash; Kellogg Squadd Official League Constitution &bull; Hosted on Sleeper &bull; Commissioner: Grant Delgado
+  </footer>
+
+  <script>
+    // Interactive Keeper Cost Calculator
+    const elDrafted = document.getElementById("calc-drafted");
+    const elRound = document.getElementById("calc-round");
+    const elTx = document.getElementById("calc-tx");
+    const elOutput = document.getElementById("calc-output");
+    const elHeadline = document.getElementById("calc-headline");
+    const elDetail = document.getElementById("calc-detail");
+
+    function updateCalc() {
+      const drafted = elDrafted.value === "yes";
+      const rd = parseInt(elRound.value, 10);
+      const tx = elTx.value;
+
+      elRound.disabled = !drafted;
+      elRound.style.opacity = drafted ? "1" : "0.45";
+
+      if (!drafted) {
+        elOutput.className = "calc-result";
+        elHeadline.textContent = "Eligible — Keep for a 7th-Round Pick";
+        elDetail.textContent = "Players who went undrafted in all 13 rounds cost a 7th-round pick to keep (and can then be kept in Rd 6, 5, 4, 3, 2, and 1 in subsequent seasons).";
+        return;
+      }
+
+      if (rd === 1) {
+        elOutput.className = "calc-result ineligible";
+        elHeadline.textContent = "Ineligible — Cannot Be Kept (Returns to Draft Pool)";
+        const txNote = tx === "waiver"
+          ? " Even though the player was dropped and claimed on waivers/FA, original draft-round status still applies."
+          : tx === "trade"
+          ? " Even after a trade, original draft-round status still applies."
+          : "";
+        elDetail.textContent = "1st-round picks from the prior season are ineligible to be kept (no Round 0)." + txNote;
+        return;
+      }
+
+      const nextRd = rd - 1;
+      const ord = (n) => n === 1 ? "1st" : n === 2 ? "2nd" : n === 3 ? "3rd" : n + "th";
+      const txNote = tx === "waiver"
+        ? " Original draft-round cost travels even after being dropped and claimed on waivers/FA."
+        : tx === "trade"
+        ? " Original draft-round cost travels with the player after a trade."
+        : "";
+      elOutput.className = "calc-result";
+      elHeadline.textContent = `Eligible — Keep for a ${ord(nextRd)}-Round Pick`;
+      elDetail.textContent = `Drafted/kept in Round ${rd} last season → Round ${nextRd} this season (Prior Rd − 1).${txNote} Remaining runway: up to ${nextRd} consecutive season${nextRd === 1 ? "" : "s"} until Round 1.`;
+    }
+
+    elDrafted.addEventListener("change", updateCalc);
+    elRound.addEventListener("change", updateCalc);
+    elTx.addEventListener("change", updateCalc);
+    updateCalc();
+
+    // Active TOC highlighting on scroll
+    const links = Array.from(document.querySelectorAll("#toc-nav a"));
+    const sections = links.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
+          }
+        });
+      },
+      { rootMargin: "-20% 0px -70% 0px" }
+    );
+    sections.forEach((sec) => observer.observe(sec));
+  </script>
+</body>
+</html>
